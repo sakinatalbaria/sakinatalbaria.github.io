@@ -393,3 +393,67 @@ a { color: inherit; }
   font-size: 0.86rem;
   color: var(--bone-faint);
 }
+
+/* Legibility and layout pass. Keep the original artwork and palette. */
+:root {
+  --bone-faint: rgba(242, 237, 228, 0.71);
+}
+
+.wrap { width: min(100% - 2.5rem, 1040px); }
+.hero {
+  background:
+    radial-gradient(ellipse at 20% 0%, #183040, transparent 62%),
+    radial-gradient(ellipse at 100% 100%, #192a32, transparent 54%),
+    var(--indigo);
+}
+.hero-inner { gap: clamp(1.25rem, 4vw, 3rem); }
+.hero-text h1 { line-height: 1.42; }
+.lead { max-width: 42ch; }
+.hero-emblem {
+  width: min(64%, 270px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+}
+.hero-emblem img { border-radius: inherit; }
+.btn-small, .social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.btn-ghost { border-color: rgba(242, 237, 228, .47); }
+.episode-meta { flex-wrap: wrap; }
+.episode-feature {
+  border-inline-start: 4px solid var(--amber);
+  background: linear-gradient(130deg, #132b3d, var(--indigo));
+}
+.episode-feature .note {
+  margin: 0.8rem 0 0;
+  color: var(--bone-faint);
+}
+.episode-card {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  padding: 1rem 1.15rem;
+  border-block-start: 2px solid var(--amber);
+}
+.episode-card:hover { background: var(--indigo-soft); border-color: var(--indigo-line); border-block-start-color: var(--amber); }
+.episode-num, .episode-card h3 { margin: 0; }
+.episode-card h3 { font-weight: 700; }
+
+@media (min-width: 820px) {
+  .hero-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+  .hero-emblem { width: min(100%, 340px); }
+  .episode-card { display: block; padding: 1.25rem 1.35rem; }
+  .episode-num { margin-block-end: .55rem; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding-block: 1.65rem 1.75rem; }
+  .hero-emblem { width: min(46%, 160px); justify-self: start; }
+  .lead { margin-block-end: 1rem; }
+  .hero-actions { gap: .5rem; }
+  .hero-actions .btn { padding-inline: .85rem; }
+}

@@ -102,6 +102,14 @@ def main():
             changed = True
             print("home hero updated")
 
+    if changed:
+        try:
+            with open("/tmp/last_publish.json", "w", encoding="utf-8") as f:
+                json.dump({"page": latest["page"], "title": latest["title"],
+                           "n": latest["n"], "when": datetime.now(timezone.utc).isoformat()}, f, ensure_ascii=False)
+            print("wrote /tmp/last_publish.json")
+        except Exception as exc:  # never fail the publish over the report
+            print(f"could not write publish report: {exc}")
     print("changed" if changed else "no change")
     return 0
 

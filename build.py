@@ -40,6 +40,24 @@ def now_block(ep):
     {NOW_END}"""
 
 
+def hero_block(ep):
+    return f"""  <div class="hero-media">
+    <img src="{ep['image']}" srcset="{ep['image']} 900w, {ep['image_big']} 1600w"
+         sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-body">
+    <p class="eyebrow">{ep['eyebrow']}</p>
+    <h1>{ep['hero_title']}</h1>
+    <span class="stand">{ep['stand']}</span>
+    <p class="lead">{ep['lead']}</p>
+    <div class="hero-cta">
+      <a class="btn" href="{ep['page']}">{ep['cta']}</a>
+      <a class="btn ghost" href="halqat.html">كل الحلقات</a>
+    </div>
+  </div>"""
+
+
 def main():
     data = json.loads(read(os.path.join(ROOT, "episodes.json")))
     now = datetime.now(timezone.utc)
@@ -71,6 +89,15 @@ def main():
                 write(index, new)
                 changed = True
                 print("season index updated")
+
+    home = os.path.join(ROOT, "index.html")
+    tpl = os.path.join(ROOT, "_tpl_index.html")
+    if os.path.exists(tpl):
+        rendered = read(tpl).replace("{{HERO}}", hero_block(latest))
+        if not os.path.exists(home) or read(home) != rendered:
+            write(home, rendered)
+            changed = True
+            print("home hero updated")
 
     sitemap = os.path.join(ROOT, "sitemap.xml")
     if os.path.exists(sitemap):

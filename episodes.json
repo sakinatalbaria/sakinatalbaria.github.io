@@ -1,5 +1,6 @@
 {
-  "_note": "The dated source of truth for the site. An episode goes live at air_at (Morocco time, +01:00) with no one pushing a button. build.py runs on a schedule, publishes the draft page, and rewrites the season index between its markers.",
+  "_note": "The dated source of truth for the site. An episode goes live at air_at (Morocco time, +01:00) with no one pushing a button. build.py runs on a schedule, publishes the draft page, and rewrites the season index and the home hero.",
+  "_rev": 2,
   "timezone": "Africa/Casablanca",
   "episodes": [
     {
@@ -11,14 +12,14 @@
       "runtime": "5:24",
       "air_at": "2026-12-19T20:00:00+01:00",
       "image": "hero-fank-900.jpg",
+      "image_big": "hero-fank.jpg",
       "standfirst": "كيعيش فالرملة فين الحرارة كتفوت 40 درجة، وما كيحتاجش يشرب الما. خمس دقايق وعشرين ثانية، وكل رقم فيها بمصدرو.",
-      "draft": "_drafts/halqa-fank.html",
       "eyebrow": "الحلقة 01 · السبت 19 دجنبر · 5:24",
       "hero_title": "الفنك",
       "stand": "أصغر كلب بري فالعالم، وكيعيش بلا ما يشرب الما.",
-      "image_big": "hero-fank.jpg",
       "lead": "قناة مغربية بالدارجة كتحكي على الحيوانات اللي كتعيش فالمغرب والمنطقة. كل أسبوع، حيوان واحد، وكل رقم فيه عندو مصدر مكتوب.",
-      "cta": "شوف الحلقة الأولى"
+      "cta": "شوف الحلقة الأولى",
+      "draft": "_drafts/halqa-fank.html"
     }
   ]
 }

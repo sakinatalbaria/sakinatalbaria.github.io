@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Publish ساكنة البرية on schedule.
 
-Reads episodes.json, and for every episode whose air_at has passed:
+Reads episodes.json, and for every episode whose air_at has passed AND whose page
+(or draft) actually exists:
   1. publishes its page from its draft (if the page is not there yet),
   2. rewrites the season index block between the NOW markers,
-  3. keeps sitemap.xml in step.
+  3. rewrites the home hero from _tpl_index.html.
 Writes nothing when nothing is due. Safe to run every 15 minutes.
 """
 import json, os, re, sys
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MOROCCO = timezone(timedelta(hours=1))
 NOW_START, NOW_END = "<!--NOW:START-->", "<!--NOW:END-->"
-SITEMAP_START, SITEMAP_END = "<!--EPISODES:START-->", "<!--EPISODES:END-->"
 
 
 def read(path):
@@ -24,20 +23,6 @@ def read(path):
 def write(path, text):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
-
-
-def now_block(ep):
-    return f"""{NOW_START}
-    <div class="now">
-      <div class="now-media"><img src="{ep['image']}" width="900" height="506" alt="" loading="lazy" decoding="async"></div>
-      <div class="now-body">
-        <div class="n">الحلقة {ep['n']:02d} · دابا</div>
-        <h2>{ep['title']}</h2>
-        <p>{ep['standfirst']}</p>
-        <a class="btn" href="{ep['page']}">شوف الحلقة</a>
-      </div>
-    </div>
-    {NOW_END}"""
 
 
 def hero_block(ep):
@@ -58,6 +43,20 @@ def hero_block(ep):
   </div>"""
 
 
+def now_block(ep):
+    return f"""{NOW_START}
+    <div class="now">
+      <div class="now-media"><img src="{ep['image']}" width="900" height="506" alt="" loading="lazy" decoding="async"></div>
+      <div class="now-body">
+        <div class="n">الحلقة {ep['n']:02d} · دابا</div>
+        <h2>{ep['title']}</h2>
+        <p>{ep['standfirst']}</p>
+        <a class="btn" href="{ep['page']}">شوف الحلقة</a>
+      </div>
+    </div>
+    {NOW_END}"""
+
+
 def main():
     data = json.loads(read(os.path.join(ROOT, "episodes.json")))
     now = datetime.now(timezone.utc)
@@ -66,12 +65,16 @@ def main():
         air = datetime.fromisoformat(ep["air_at"]).astimezone(timezone.utc)
         if air > now:
             continue
-        due.append((air, ep))
         page_path = os.path.join(ROOT, ep["page"])
-        draft = os.path.join(ROOT, ep.get("draft", ""))
-        if not os.path.exists(page_path) and ep.get("draft") and os.path.exists(draft):
+        draft = os.path.join(ROOT, ep.get("draft", "")) if ep.get("draft") else ""
+        if not os.path.exists(page_path) and not (draft and os.path.exists(draft)):
+            # nothing to publish yet: do not point the site at a page that does not exist
+            print(f"skip {ep['slug']}: no page and no draft")
+            continue
+        if not os.path.exists(page_path) and draft and os.path.exists(draft):
             write(page_path, read(draft))
             print(f"published {ep['page']} from draft")
+        due.append((air, ep))
     if not due:
         print("nothing due")
         return 0
@@ -99,20 +102,6 @@ def main():
             changed = True
             print("home hero updated")
 
-    sitemap = os.path.join(ROOT, "sitemap.xml")
-    if os.path.exists(sitemap):
-        xml = read(sitemap)
-        if SITEMAP_START in xml and SITEMAP_END in xml:
-            urls = "\n".join(
-                f"  <url><loc>https://sakinatalbaria.github.io/{ep['page']}</loc><lastmod>{datetime.now(timezone.utc):%Y-%m-%d}</lastmod></url>"
-                for _, ep in due
-            )
-            pattern = re.compile(re.escape(SITEMAP_START) + r".*?" + re.escape(SITEMAP_END), re.S)
-            new = pattern.sub(f"{SITEMAP_START}\n{urls}\n{SITEMAP_END}", xml)
-            if new != xml:
-                write(sitemap, new)
-                changed = True
-                print("sitemap updated")
     print("changed" if changed else "no change")
     return 0
 

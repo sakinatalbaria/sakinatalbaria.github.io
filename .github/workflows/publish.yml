@@ -1,0 +1,28 @@
+name: publish
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish anything that is due
+        run: python3 build.py
+      - name: Commit if something changed
+        run: |
+          git config user.name "sakinatalbaria"
+          git config user.email "sakinatalbaria@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "publish: episode page and season index"
+            git push
+          else
+            echo "nothing to publish"
+          fi

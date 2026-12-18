@@ -29,3 +29,22 @@ jobs:
           else
             echo "nothing to publish"
           fi
+      - name: Verify the live site actually serves it
+        run: |
+          if [ ! -f /tmp/last_publish.json ]; then
+            echo "nothing published this run, nothing to verify"
+            exit 0
+          fi
+          PAGE=$(python3 -c "import json;print(json.load(open('/tmp/last_publish.json'))['page'])")
+          TITLE=$(python3 -c "import json;print(json.load(open('/tmp/last_publish.json'))['title'])")
+          echo "expecting $PAGE to serve: $TITLE"
+          for i in $(seq 1 30); do
+            if curl -fsS "https://sakinatalbaria.github.io/$PAGE" | grep -qF "$TITLE"; then
+              echo "LIVE OK: $PAGE serves the new episode"
+              exit 0
+            fi
+            echo "attempt $i: not live yet"
+            sleep 10
+          done
+          echo "FAILED: $PAGE does not serve $TITLE after 5 minutes"
+          exit 1

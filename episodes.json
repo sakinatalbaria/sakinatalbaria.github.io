@@ -1,7 +1,7 @@
 {
-  "_note": "The dated source of truth for the site. An episode goes live at air_at (Morocco time, +01:00) with no one pushing a button. build.py runs on a schedule, publishes the draft page, and rewrites the season index and the home hero.",
-  "_rev": 2,
-  "timezone": "Africa/Casablanca",
+  "_note": "The dated source of truth for the site. An episode goes live at air_at, written in UTC (Morocco is UTC). build.py runs on a schedule, publishes the draft page, and rewrites the season index and the home hero.",
+  "_rev": 3,
+  "timezone": "UTC",
   "episodes": [
     {
       "n": 1,
@@ -10,7 +10,7 @@
       "title": "الفنك: أصغر كلب بري فالعالم",
       "animal": "الفنك",
       "runtime": "5:24",
-      "air_at": "2026-12-19T20:00:00+01:00",
+      "air_at": "2026-12-19T19:00:00+00:00",
       "image": "hero-fank-900.jpg",
       "image_big": "hero-fank.jpg",
       "standfirst": "كيعيش فالرملة فين الحرارة كتفوت 40 درجة، وما كيحتاجش يشرب الما. خمس دقايق وعشرين ثانية، وكل رقم فيها بمصدرو.",

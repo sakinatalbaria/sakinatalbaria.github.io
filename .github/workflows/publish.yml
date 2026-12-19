@@ -1,5 +1,10 @@
 name: publish
 
+# NOTE (observed 19 Dec 2026): GitHub coalesces the */15 schedule below to
+# roughly every 30 minutes on this repository. Anything that must be true at a
+# given minute needs an explicit dispatch, not this cron. The push trigger on
+# episodes.json fires immediately, so adding or changing a date is never late.
+
 on:
   schedule:
     - cron: "*/15 * * * *"

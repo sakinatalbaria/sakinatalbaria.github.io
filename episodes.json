@@ -1,6 +1,6 @@
 {
   "_note": "The dated source of truth for the site. air_at is UTC (Morocco is UTC). The video id lives here and only here: build.py puts it into the episode page, the season index and the home hero.",
-  "timezone": "Africa/Casablanca",
+  "timezone": "UTC",
   "episodes": [
     {
       "n": 1,
@@ -9,7 +9,7 @@
       "title": "الفنك: أصغر كلب بري فالعالم",
       "animal": "الفنك",
       "runtime": "5:24",
-      "air_at": "2026-12-19T20:00:00+01:00",
+      "air_at": "2026-12-19T19:00:00+00:00",
       "image": "hero-fank-900.jpg",
       "standfirst": "كيعيش فالرملة فين الحرارة كتفوت 40 درجة، وما كيحتاجش يشرب الما. خمس دقايق وعشرين ثانية، وكل رقم فيها بمصدرو.",
       "draft": "_drafts/halqa-fank.html",
@@ -23,5 +23,5 @@
       "air_label": "السبت 19 دجنبر"
     }
   ],
-  "_rev": 4
+  "_rev": 5
 }

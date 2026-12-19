@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NOW_START, NOW_END = "<!--NOW:START-->", "<!--NOW:END-->"
+WATCH_START, WATCH_END = "<!--WATCH:START-->", "<!--WATCH:END-->"
 
 
 def read(path):
@@ -37,10 +38,23 @@ def hero_block(ep):
     <span class="stand">{ep['stand']}</span>
     <p class="lead">{ep['lead']}</p>
     <div class="hero-cta">
-      <a class="btn" href="{ep['page']}">{ep['cta']}</a>
+      <a class="btn" href="{('https://youtu.be/' + ep['video']) if ep.get('video') else ep['page']}" target="_blank" rel="noopener">{ep['cta']}</a>
       <a class="btn ghost" href="halqat.html">كل الحلقات</a>
     </div>
   </div>"""
+
+
+def watch_block(ep):
+    vid = ep.get("video")
+    if not vid:
+        return None
+    url = f"https://youtu.be/{vid}"
+    return f"""{WATCH_START}
+    <a class="player" href="{url}" target="_blank" rel="noopener">
+      <i>▶</i>
+      <span><span class="pt">شوف الحلقة فـيوتيوب</span><span class="pm">{ep['runtime']} · {ep.get('air_label','')}</span></span>
+    </a>
+    {WATCH_END}"""
 
 
 def now_block(ep):
@@ -51,7 +65,7 @@ def now_block(ep):
         <div class="n">الحلقة {ep['n']:02d} · دابا</div>
         <h2>{ep['title']}</h2>
         <p>{ep['standfirst']}</p>
-        <a class="btn" href="{ep['page']}">شوف الحلقة</a>
+        <a class="btn" href="{('https://youtu.be/' + ep['video']) if ep.get('video') else ep['page']}" target="_blank" rel="noopener">شوف الحلقة</a>
       </div>
     </div>
     {NOW_END}"""
@@ -92,6 +106,18 @@ def main():
                 write(index, new)
                 changed = True
                 print("season index updated")
+
+    ep_page = os.path.join(ROOT, latest["page"])
+    wb = watch_block(latest)
+    if wb and os.path.exists(ep_page):
+        html = read(ep_page)
+        if WATCH_START in html and WATCH_END in html:
+            pattern = re.compile(re.escape(WATCH_START) + r".*?" + re.escape(WATCH_END), re.S)
+            new = pattern.sub(wb, html)
+            if new != html:
+                write(ep_page, new)
+                changed = True
+                print("episode page watch link updated")
 
     home = os.path.join(ROOT, "index.html")
     tpl = os.path.join(ROOT, "_tpl_index.html")

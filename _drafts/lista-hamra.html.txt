@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيفاش كتقرا اللائحة الحمراء: Least Concern ماشي معناها ما كاين حتى مشكل — ساكنة البرية</title>
+<meta name="description" content="شرح بالدارجة للائحة الحمراء: شنو كتعني Least Concern، شنو هو الاتجاه، وعلاش ممكن يكون حيوان مستقر وكتنقص عددو. كل شي بمصادرو.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://sakinatalbaria.github.io/lista-hamra.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="كيفاش كتقرا اللائحة الحمراء">
+<meta property="og:description" content="Least Concern ماشي معناها ما كاين حتى مشكل. شرح بالدارجة، بمصادر.">
+<meta property="og:locale" content="ar_MA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.lat-src{direction:ltr;text-align:left;font-size:.86rem;line-height:1.7;color:var(--faint);margin:.4rem 0 2rem;padding-inline-start:.9rem;border-inline-start:2px solid var(--line)}
+.foot{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--faint);font-size:.86rem}
+.foot p{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="wordmark" href="index.html">ساكنة البرية</a>
+  <nav class="nav"><a href="halqat.html">الحلقات</a><a href="masadir.html">المصادر</a><a href="shkon-hna.html">شكون حنا</a></nav>
+  <a class="sub" href="https://www.youtube.com/@sakinatalbaria?sub_confirmation=1" target="_blank" rel="noopener">اشترك</a>
+</div></header>
+
+<main id="main">
+<section class="section" style="padding-bottom:1rem"><div class="wrap">
+  <p class="eyebrow">ملف · ماشي حلقة</p>
+  <h1 style="font-family:var(--font-display);font-size:clamp(1.7rem,4.6vw,3rem);line-height:1.25;margin:0 0 1rem">كيفاش كتقرا اللائحة الحمراء</h1>
+  <p style="max-width:46ch;color:var(--dim);margin:0">هاد الصفحة ماشي على حيوان. على ورقة. على اللائحة اللي كنستعملوها باش نقولو واش حيوان مهدد ولا لا، وكيفاش تقراها انت بنفسك.</p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="prose">
+
+    <h2>شنو هي اللائحة الحمراء</h2>
+    <p>اللائحة الحمراء هي لائحة ديال الاتحاد الدولي لحماية الطبيعة (IUCN)، اللي تأسس ف1948 ومقرو فGland فسويسرا. فيها تقييم لكل نوع على حدة: واش خطر عليه ينقرض، وشحال. وكل تقييم عندو تاريخ، وعندو سمية اللي داروه.</p>
+    <p class="src"><a href="https://www.iucn.org/about-iucn">المصدر: IUCN — About</a></p>
+
+    <h2>تسع درجات، ماشي جوج</h2>
+    <p>اللائحة ما كتقولش «مهدد» و«ماشي مهدد». فيها تسع درجات: منقرض (EX)، منقرض فالبرية (EW)، مهدد بزاف (CR)، مهدد (EN)، حساس (VU)، قريب للتهديد (NT)، ماشي مقلق (LC)، معطيات ناقصة (DD)، وما تقيّمش (NE). الثلاثة اللي كيتسماو «مهددين» هوما CR وEN وVU، وهادوك اللي كيخدمو بيهم فالإحصائيات.</p>
+
+    <h2>Least Concern بالضبط</h2>
+    <p>Least Concern ماشي معناها «مزيان». كتعني حاجة واحدة: النوع تقيّم، وما وصلش للشروط ديال CR ولا EN ولا VU ولا حتى NT. هاكا كتقول اللائحة بالحرف: «النوع كيكون Least Concern ملي كيتقيّم على أساس المعايير وما كيستافيش الشروط ديال Critically Endangered ولا Endangered ولا Vulnerable ولا Near Threatened.»</p>
+    <p class="lat-src">“A taxon is Least Concern when it has been evaluated against the criteria and does not qualify for Critically Endangered, Endangered, Vulnerable or Near Threatened.” — IUCN Red List Categories and Criteria, v3.1 (2001) — Least Concern (LC)</p>
+
+    <h2>الحالة حاجة، والاتجاه حاجة أخرى</h2>
+    <p>فكل تقييم كاينين جوج خانات: الدرجة، والاتجاه. الدرجة كتقول فين وصل النوع دابا، والاتجاه كيقول فين ماشي: كيزيد، كينقص، مستقر، ولا ما معروفش. حيوان يقدر يكون Least Concern والاتجاه ديالو «كينقص». هاد الجوج ما كيتناقضوش.</p>
+
+    <h2>علاش ممكن يكون «مستقر» وكتنقص</h2>
+    <p>باش يتقيّم النوع مهدد بالمعيار ديال النقص فالمجموع، خاص النقص يكون كبير: 50% على الأقل على 10 سنين ولا 3 أجيال باش يكون VU، 70% باش يكون EN، و90% باش يكون CR. إلا كان النقص أصغر من هادشي، النوع كيبقى Least Concern حتى إلا كان كينقص. وهادشي هو الفرق بين «ما كاين حتى مشكل» و«ما وصلش للعتبة اللي كتخلي اللائحة تصنفو مهدد».</p>
+    <p class="src"><a href="https://portals.iucn.org/library/efiles/documents/RL-2001-001.pdf">المصدر: IUCN Red List Categories and Criteria, v3.1 — المعيار A</a></p>
+
+    <h2>وعلاش خاصك تهتم بها وهي بالنجليزية</h2>
+    <p>حيت هي المرجع اللي كيستعملوه الأستاذ، والصحافي، والباحث، فأي حاجة كتقول «هاد الحيوان مهدد». وهي مكتوبة بالنجليزية، والتقييمات ديال حيوانات المغرب داروها باحثين بأسمائهم — بحال الفنك، اللي تقيّم ف2015 من طرف Wacher وBauman وCuzin. إلا ما قريتيهاش، كتعتمد على اللي كيقول ليك شي واحد آخر. وإلا قريتيها، كتقدر تشوف بعينك واش الرقم اللي قدامك صحيح.</p>
+    <p class="src"><a href="https://www.iucnredlist.org/species/41588/46173447">المصدر: تقييم الفنك، IUCN 2015 — Wacher, Bauman &amp; Cuzin</a></p>
+
+    <h2>المصادر</h2>
+    <p>كل شي فوق مأخوذ من هاد الوثائق، وكل وحدة كتقدر تحلها:</p>
+    <p class="lat-src">IUCN. (2001). IUCN Red List Categories and Criteria: Version 3.1. IUCN Species Survival Commission. Gland, Switzerland and Cambridge, UK. ii + 30 pp. ISBN 2-8317-0633-5 — portals.iucn.org/library/efiles/documents/RL-2001-001.pdf<br>
+    IUCN. About IUCN — iucn.org/about-iucn<br>
+    Wacher, T., Bauman, K. &amp; Cuzin, F. 2015. Vulpes zerda. The IUCN Red List of Threatened Species 2015: e.T41588A46173447.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><p>ساكنة البرية — حيوان كل أسبوع، بالدارجة.</p></div></footer>
+</body>
+</html>

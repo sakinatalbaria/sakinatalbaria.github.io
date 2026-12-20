@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sakinatalbaria.github.io/sitemap.xml
+Sitemap: https://sakinatalbaria.github.io/shhalfalmaghrib/sitemap.xml
+Sitemap: https://sakinatalbaria.github.io/lamphollow/sitemap.xml
+Sitemap: https://sakinatalbaria.github.io/oneshadoweach/sitemap.xml

@@ -17,6 +17,7 @@ NOW_START, NOW_END = "<!--NOW:START-->", "<!--NOW:END-->"
 WATCH_START, WATCH_END = "<!--WATCH:START-->", "<!--WATCH:END-->"
 NOTES_START, NOTES_END = "<!--NOTES:START-->", "<!--NOTES:END-->"
 SITEMAP_START, SITEMAP_END = "<!--EPISODES:START-->", "<!--EPISODES:END-->"
+SITEMAP_NOTES_START, SITEMAP_NOTES_END = "<!--NOTES:START-->", "<!--NOTES:END-->"
 
 
 def read(path):
@@ -186,6 +187,12 @@ def main():
                     NOTES_START + "\n" + rows + "\n    " + NOTES_END):
                 changed = True
                 print("notes index updated")
+            if fill(os.path.join(ROOT, "sitemap.xml"), SITEMAP_NOTES_START, SITEMAP_NOTES_END,
+                    SITEMAP_NOTES_START + "\n" + "\n".join(
+                        f"  <url><loc>https://sakinatalbaria.github.io/{n['page']}</loc><lastmod>{at:%Y-%m-%d}</lastmod></url>"
+                        for at, n in live) + "\n  " + SITEMAP_NOTES_END):
+                changed = True
+                print("sitemap notes updated")
 
     if published:
         report(*published)

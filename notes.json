@@ -1,0 +1,4 @@
+{
+  "_note": "Written notes, one field decides when each goes live. Drop the page in _drafts/<page>.txt, add an entry here with publish_at, and the scheduled run publishes it, lists it on malfat.html and adds it to the sitemap.",
+  "notes": []
+}
